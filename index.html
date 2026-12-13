@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestionnaire de tâches</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+
+    <header class="app-header">
+      <h1>Mes tâches</h1>
+      <p id="compteur" class="compteur">0 tâche restante</p>
+    </header>
+
+    <form id="formulaire-ajout" class="form-ajout">
+      <input
+        type="text"
+        id="champ-tache"
+        placeholder="Quelle tâche voulez-vous ajouter ?"
+        autocomplete="off"
+        required>
+      <button type="submit" class="bouton bouton-ajouter">Ajouter</button>
+    </form>
+
+    <div class="filtres" role="group" aria-label="Filtres">
+      <button class="filtre actif" data-filtre="toutes">Toutes</button>
+      <button class="filtre" data-filtre="actives">Actives</button>
+      <button class="filtre" data-filtre="terminees">Terminées</button>
+    </div>
+
+    <ul id="liste-taches" class="liste-taches"></ul>
+
+    <p id="message-vide" class="message-vide" hidden>Aucune tâche à afficher.</p>
+
+    <footer class="app-footer">
+      <button id="bouton-supprimer-terminees" class="bouton bouton-secondaire">
+        Supprimer les tâches terminées
+      </button>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

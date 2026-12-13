@@ -1,0 +1,216 @@
+/* ============================================================
+   Gestionnaire de tâches — feuille de style
+   HTML / CSS purs, sans framework ni minification
+   ============================================================ */
+
+:root {
+  --couleur-fond: #f4f5f7;
+  --couleur-carte: #ffffff;
+  --couleur-texte: #1f2933;
+  --couleur-texte-secondaire: #6b7280;
+  --couleur-primaire: #2563eb;
+  --couleur-primaire-hover: #1d4ed8;
+  --couleur-danger: #dc2626;
+  --couleur-bordure: #e5e7eb;
+  --rayon: 8px;
+  --ombre: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* ---------- Carte principale ---------- */
+
+.app {
+  width: 100%;
+  max-width: 560px;
+  background-color: var(--couleur-carte);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 2rem;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.compteur {
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.9rem;
+}
+
+/* ---------- Formulaire d'ajout ---------- */
+
+.form-ajout {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+#champ-tache {
+  flex: 1;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  font-size: 1rem;
+}
+
+#champ-tache:focus {
+  outline: 2px solid var(--couleur-primaire);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+  padding: 0.65rem 1rem;
+  border: none;
+  border-radius: var(--rayon);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.bouton-ajouter {
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+}
+
+.bouton-ajouter:hover {
+  background-color: var(--couleur-primaire-hover);
+}
+
+.bouton-secondaire {
+  background-color: transparent;
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.bouton-secondaire:hover {
+  color: var(--couleur-danger);
+  text-decoration: underline;
+}
+
+.bouton-supprimer {
+  background: transparent;
+  color: var(--couleur-texte-secondaire);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.25rem 0.5rem;
+}
+
+.bouton-supprimer:hover {
+  color: var(--couleur-danger);
+}
+
+/* ---------- Filtres ---------- */
+
+.filtres {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filtre {
+  flex: 1;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  background-color: transparent;
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filtre:hover {
+  background-color: var(--couleur-fond);
+}
+
+.filtre.actif {
+  background-color: var(--couleur-primaire);
+  border-color: var(--couleur-primaire);
+  color: #ffffff;
+}
+
+/* ---------- Liste des tâches ---------- */
+
+.liste-taches {
+  list-style: none;
+}
+
+.tache {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.tache:last-child {
+  border-bottom: none;
+}
+
+.tache input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  cursor: pointer;
+  accent-color: var(--couleur-primaire);
+}
+
+.tache .libelle {
+  flex: 1;
+  word-break: break-word;
+}
+
+.tache.terminee .libelle {
+  text-decoration: line-through;
+  color: var(--couleur-texte-secondaire);
+}
+
+.message-vide {
+  text-align: center;
+  color: var(--couleur-texte-secondaire);
+  padding: 1.5rem 0;
+}
+
+/* ---------- Pied de page ---------- */
+
+.app-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+/* ---------- Petit écran ---------- */
+
+@media (max-width: 480px) {
+  .app {
+    padding: 1.25rem;
+  }
+
+  .form-ajout {
+    flex-direction: column;
+  }
+}
